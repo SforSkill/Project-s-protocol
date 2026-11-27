@@ -1,0 +1,16 @@
+[package]
+name = "ps-types"
+description = "Project S: shared identifiers, player commands, ticks and view angles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

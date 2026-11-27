@@ -1,0 +1,18 @@
+[package]
+name = "ps-core-protocol"
+description = "Project S: contracts between the game server, the Core, the orchestrator and the anti-cheat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+ps-types.workspace = true
+serde.workspace = true
+uuid.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

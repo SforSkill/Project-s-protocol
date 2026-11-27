@@ -7,7 +7,7 @@
 //! tick takes effect at 30 % of the tick on both the client prediction and the
 //! server — whatever the client frame rate was.
 
-use crate::math::ViewAngles;
+use crate::angles::ViewAngles;
 use crate::tick::SimTime;
 use serde::{Deserialize, Serialize};
 

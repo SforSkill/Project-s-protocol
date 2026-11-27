@@ -1,0 +1,11 @@
+[rules."*"]
+forbid = ["bevy*", "wgpu*", "winit", "egui*", "sqlx*", "postgres*", "tokio*", "axum*", "hyper*", "reqwest*", "ps-sim*", "ps-transport", "ps-server", "ps-netclient", "ps-engine*"]
+
+[rules."ps-types"]
+internal = []
+
+[rules."ps-replay"]
+internal = []
+
+[rules."ps-core-protocol"]
+internal = ["ps-types"]

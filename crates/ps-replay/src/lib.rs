@@ -5,7 +5,7 @@
 //! ```
 //! Frames are self-checking, so a file cut by a crash is read up to the last
 //! complete frame. Payload encoding belongs to the caller (the game records its
-//! simulation inputs, see `game_sim::record`).
+//! simulation inputs, see `ps_sim_net::record` in Project-s-simulation).
 
 use std::io::{self, Read, Write};
 

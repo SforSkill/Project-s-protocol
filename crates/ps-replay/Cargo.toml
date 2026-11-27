@@ -1,6 +1,6 @@
 [package]
-name = "engine-replay"
-description = "Projet S: crash-tolerant framed replay container"
+name = "ps-replay"
+description = "Project S: crash-tolerant framed replay container (PSRP)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
