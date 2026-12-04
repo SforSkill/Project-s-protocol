@@ -11,6 +11,7 @@ publish = false
 repository = "https://github.com/SforSkill/Project-s-protocol"
 
 [workspace.dependencies]
+libm = "0.2"
 ps-types = { path = "crates/ps-types", version = "0.1.0" }
 glam = { version = "0.33", features = ["serde"] }
 serde = { version = "1", features = ["derive"] }

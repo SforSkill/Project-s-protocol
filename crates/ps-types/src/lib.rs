@@ -7,12 +7,14 @@
 
 pub mod angles;
 pub mod cmd;
+pub mod detmath;
 pub mod ids;
 pub mod tick;
 pub mod version;
 
 pub use angles::ViewAngles;
 pub use cmd::{ButtonEvent, Buttons, UserCmd};
+pub use detmath::DetMath;
 pub use ids::{EntityId, MAX_PLAYERS, PlayerId, Team};
 pub use tick::{SimTime, TickRate};
 pub use version::{PROTOCOL_VERSION, ProtocolVersion};
