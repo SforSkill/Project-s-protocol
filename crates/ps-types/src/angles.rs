@@ -1,5 +1,6 @@
 //! View angles and direction conventions (Y-up, yaw 0 = −Z, degrees).
 
+use crate::detmath::DetMath;
 use glam::Vec3;
 use serde::{Deserialize, Serialize};
 
@@ -33,13 +34,13 @@ impl ViewAngles {
     /// Horizontal right vector.
     pub fn right_flat(&self) -> Vec3 {
         let y = self.yaw.to_radians();
-        Vec3::new(y.cos(), 0.0, -y.sin())
+        Vec3::new(y.det_cos(), 0.0, -y.det_sin())
     }
 
     /// Horizontal forward vector.
     pub fn forward_flat(&self) -> Vec3 {
         let y = self.yaw.to_radians();
-        Vec3::new(-y.sin(), 0.0, -y.cos())
+        Vec3::new(-y.det_sin(), 0.0, -y.det_cos())
     }
 
     /// Shortest interpolation (yaw wraps).
@@ -67,14 +68,18 @@ pub fn wrap_degrees(a: f32) -> f32 {
 pub fn angles_to_forward(pitch: f32, yaw: f32) -> Vec3 {
     let p = pitch.to_radians();
     let y = yaw.to_radians();
-    Vec3::new(-y.sin() * p.cos(), p.sin(), -y.cos() * p.cos())
+    Vec3::new(
+        -y.det_sin() * p.det_cos(),
+        p.det_sin(),
+        -y.det_cos() * p.det_cos(),
+    )
 }
 
 /// (pitch, yaw) in degrees of a direction.
 pub fn forward_to_angles(dir: Vec3) -> ViewAngles {
     let d = dir.normalize_or(Vec3::NEG_Z);
-    let pitch = d.y.clamp(-1.0, 1.0).asin().to_degrees();
-    let yaw = (-d.x).atan2(-d.z).to_degrees();
+    let pitch = d.y.clamp(-1.0, 1.0).det_asin().to_degrees();
+    let yaw = (-d.x).det_atan2(-d.z).to_degrees();
     ViewAngles { pitch, yaw }
 }
 
