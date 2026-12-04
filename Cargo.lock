@@ -93,7 +93,7 @@ dependencies = [
 
 [[package]]
 name = "ps-core-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ps-types",
  "serde",
@@ -103,14 +103,14 @@ dependencies = [
 
 [[package]]
 name = "ps-replay"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "ps-types"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "glam",
  "libm",
