@@ -1,6 +1,6 @@
 [package]
 name = "ps-replay"
-description = "Project S: crash-tolerant framed replay container (PSRP)"
+description = "Project S: crash-tolerant, compressed, indexed and signed replay container (PSRP)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,6 +9,8 @@ rust-version.workspace = true
 repository.workspace = true
 
 [dependencies]
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+sha2 = { version = "0.11", default-features = false }
 thiserror.workspace = true
 
 [lints]
