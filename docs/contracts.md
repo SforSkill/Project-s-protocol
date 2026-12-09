@@ -27,3 +27,13 @@ Un ticket n'ouvre donc qu'un seul match sur un seul serveur. La clé privée ne 
 ## Heartbeat
 
 Toutes les `HEARTBEAT_INTERVAL_MS` ; un serveur muet plus de `HEARTBEAT_TIMEOUT_MS` est considéré mort, et ses joueurs sont déverrouillés.
+
+La réponse du Core est un `HeartbeatReply` :
+- `incompatible` explique, en clair, pourquoi le serveur ne recevra pas de match officiel (protocole, contenu ou version du serveur dépassés) ;
+- `allocation` décrit le match à héberger : `match_id`, mode, carte, `ranked`, effectif attendu (`roster`, compte et camp de départ) et `start_before`.
+
+La même allocation est répétée à chaque réponse jusqu'à la fin du match : une réponse perdue est sans effet. Le serveur n'accepte que les comptes de l'effectif, chacun avec un ticket pour ce `match_id` (`TicketClaims::validate_for_match`). Il passe en `InMatch` avec ce `match_id` avant `start_before`, sinon le Core interrompt le match.
+
+## Présence
+
+Pendant un match alloué, le serveur signale chaque départ et chaque retour d'un joueur (`PresenceReport`, `Presence::{Disconnected, Reconnected}`). Le Core garde le joueur verrouillé sur son match et lui délivre un nouveau ticket à la reconnexion ; le serveur n'honore que le plus récent (`issued_at`).

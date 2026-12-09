@@ -43,7 +43,8 @@ uuid_id!(
     CorrelationId,
 );
 
-/// Region code such as `eu-west`.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+/// Region code such as `eu-west`. Ordered so it can key a `BTreeMap`
+/// (deterministic iteration in the Core).
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(transparent)]
 pub struct Region(pub String);

@@ -8,7 +8,7 @@ Définir les contrats partagés par tous les composants de Project S : types de 
 |---|---|
 | `ps-types` | `PlayerId` (slot de match), `EntityId`, `Team`, `UserCmd`/`Buttons`/`ButtonEvent`, `TickRate`/`SimTime`, `ViewAngles`, `ProtocolVersion` du protocole de jeu |
 | `ps-replay` | Conteneur de replay `PSRP` (magic, version, trames auto-vérifiées) ; l'encodage des trames appartient à l'appelant |
-| `ps-core-protocol` | Identifiants globaux (`AccountId`, `MatchId`, `ServerId`, `SessionId`, `PartyId`, `EventId`, `CorrelationId`), `ErrorCode`, ticket de connexion (`TicketClaims`, `SignedTicket`), sanctions, résultats de match, heartbeat serveur, matchmaking, enveloppe et catalogue d'événements |
+| `ps-core-protocol` | Identifiants globaux (`AccountId`, `MatchId`, `ServerId`, `SessionId`, `PartyId`, `EventId`, `CorrelationId`), `ErrorCode`, ticket de connexion (`TicketClaims`, `SignedTicket`), sanctions, résultats de match, heartbeat serveur et réponse du Core (`HeartbeatReply`, `Allocation`), présence des joueurs, matchmaking, enveloppe et catalogue d'événements |
 
 ## 3. Ne contient jamais
 Simulation, rendu, accès réseau ou base de données, logique métier (au-delà de validations pures et locales comme `TicketClaims::validate`), clé ou secret, valeur de gameplay.
